@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-gray-50">
+  <%- include('partials/navbar') %>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Breadcrumb -->
+    <nav class="text-sm mb-4">
+      <a href="/" class="text-blue-600 hover:text-blue-700">Home</a>
+      <span class="mx-2 text-gray-500">/</span>
+      <a href="/products" class="text-blue-600 hover:text-blue-700">Products</a>
+      <span class="mx-2 text-gray-500">/</span>
+      <span class="text-gray-700"><%= product.name %></span>
+    </nav>
+
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
+        <!-- Product Image -->
+        <div>
+          <% if (product.images && product.images.length > 0) { %>
+            <img src="<%= product.images[0].url %>" alt="<%= product.name %>" class="w-full rounded-lg">
+          <% } else { %>
+            <div class="w-full h-96 bg-gray-200 rounded-lg flex items-center justify-center">
+              <i class="fas fa-shoe-prints text-gray-400 text-8xl"></i>
+            </div>
+          <% } %>
+        </div>
+
+        <!-- Product Details -->
+        <div>
+          <h1 class="text-3xl font-bold text-gray-800 mb-2"><%= product.name %></h1>
+          <p class="text-gray-600 mb-4"><%= product.brand %> - <%= product.category %></p>
+
+          <% if (product.rating) { %>
+            <div class="flex items-center mb-4">
+              <div class="flex text-yellow-400 text-lg">
+                <% for (let i = 0; i < 5; i++) { %>
+                  <% if (i < Math.floor(product.rating)) { %>
+                    <i class="fas fa-star"></i>
+                  <% } else if (i < product.rating) { %>
+                    <i class="fas fa-star-half-alt"></i>
+                  <% } else { %>
+                    <i class="far fa-star"></i>
+                  <% } %>
+                <% } %>
+              </div>
+              <span class="ml-2 text-gray-600">(<%= product.reviews_count %> reviews)</span>
+            </div>
+          <% } %>
+
+          <div class="mb-6">
+            <% if (product.discount_price) { %>
+              <span class="text-3xl font-bold text-red-600">$<%= product.discount_price.toFixed(2) %></span>
+              <span class="text-xl text-gray-500 line-through ml-3">$<%= product.price.toFixed(2) %></span>
+              <span class="ml-2 bg-red-100 text-red-600 px-2 py-1 rounded text-sm font-semibold">
+                <%= Math.round((1 - product.discount_price / product.price) * 100) %>% OFF
+              </span>
+            <% } else { %>
+              <span class="text-3xl font-bold text-gray-800">$<%= product.price.toFixed(2) %></span>
+            <% } %>
+          </div>
+
+          <p class="text-gray-700 mb-6"><%= product.description %></p>
+
+          <!-- Size Selection -->
+          <% if (product.sizes && product.sizes.length > 0) { %>
+            <div class="mb-6">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Select Size</label>
+              <div class="flex flex-wrap gap-2" id="size-options">
+                <% product.sizes.forEach(function(size) { %>
+                  <button
+                    type="button"
+                    class="size-option px-4 py-2 border-2 border-gray-300 rounded-lg hover:border-blue-500 focus:outline-none focus:border-blue-500"
+                    data-size="<%= size %>"
+                  >
+                    <%= size %>
+                  </button>
+                <% }); %>
+              </div>
+            </div>
+          <% } %>
+
+          <!-- Color Selection -->
+          <% if (product.colors && product.colors.length > 0) { %>
+            <div class="mb-6">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Select Color</label>
+              <div class="flex flex-wrap gap-2" id="color-options">
+                <% product.colors.forEach(function(color) { %>
+                  <button
+                    type="button"
+                    class="color-option px-4 py-2 border-2 border-gray-300 rounded-lg hover:border-blue-500 focus:outline-none focus:border-blue-500"
+                    data-color="<%= color.name %>"
+                  >
+                    <%= color.name %>
+                  </button>
+                <% }); %>
+              </div>
+            </div>
+          <% } %>
+
+          <!-- Add to Cart -->
+          <% if (product.in_stock) { %>
+            <div class="flex gap-4">
+              <button
+                type="button"
+                id="add-to-cart-btn"
+                class="flex-grow bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold text-lg"
+                data-product-id="<%= product.id %>"
+              >
+                <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+              </button>
+            </div>
+          <% } else { %>
+            <div class="bg-red-100 text-red-700 px-4 py-3 rounded-lg">
+              <i class="fas fa-exclamation-circle mr-2"></i>
+              Out of stock
+            </div>
+          <% } %>
+
+          <!-- Features -->
+          <div class="mt-8 border-t pt-6">
+            <h3 class="font-semibold text-gray-800 mb-3">Features</h3>
+            <ul class="space-y-2 text-gray-700">
+              <li><i class="fas fa-check text-green-500 mr-2"></i>Premium quality materials</li>
+              <li><i class="fas fa-check text-green-500 mr-2"></i>Comfortable fit</li>
+              <li><i class="fas fa-check text-green-500 mr-2"></i>Durable construction</li>
+              <% if (!isAuthenticated) { %>
+                <li><i class="fas fa-star text-yellow-500 mr-2"></i>
+                  Earn <%= Math.floor(((product.discount_price || product.price) * 10)) %> rewards points with this purchase -
+                  <a href="/auth/login" class="text-blue-600 hover:text-blue-700 font-semibold">Sign in</a>
+                </li>
+              <% } %>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/cart.js"></script>
+  <script>
+    // Size and color selection
+    let selectedSize = null;
+    let selectedColor = null;
+
+    document.querySelectorAll('.size-option').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.size-option').forEach(b => {
+          b.classList.remove('border-blue-500', 'bg-blue-50');
+          b.classList.add('border-gray-300');
+        });
+        this.classList.remove('border-gray-300');
+        this.classList.add('border-blue-500', 'bg-blue-50');
+        selectedSize = this.dataset.size;
+      });
+    });
+
+    document.querySelectorAll('.color-option').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.color-option').forEach(b => {
+          b.classList.remove('border-blue-500', 'bg-blue-50');
+          b.classList.add('border-gray-300');
+        });
+        this.classList.remove('border-gray-300');
+        this.classList.add('border-blue-500', 'bg-blue-50');
+        selectedColor = this.dataset.color;
+      });
+    });
+
+    // Add to cart
+    document.getElementById('add-to-cart-btn')?.addEventListener('click', async function() {
+      const productId = this.dataset.productId;
+
+      if (!selectedSize) {
+        alert('Please select a size');
+        return;
+      }
+      if (!selectedColor) {
+        alert('Please select a color');
+        return;
+      }
+
+      try {
+        const response = await fetch('/cart/add', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            product_id: productId,
+            quantity: 1,
+            size: selectedSize,
+            color: selectedColor
+          })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          alert('Added to cart!');
+          // Update cart count
+          if (data.itemCount) {
+            document.getElementById('cart-count').textContent = data.itemCount;
+          }
+        } else {
+          alert('Failed to add to cart');
+        }
+      } catch (error) {
+        console.error('Error adding to cart:', error);
+        alert('Failed to add to cart');
+      }
+    });
+  </script>
+</body>
+</html>

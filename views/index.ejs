@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-gray-50">
+  <%- include('partials/navbar') %>
+
+  <!-- Dynamic Animated Hero Section -->
+  <div class="hero-section relative overflow-hidden bg-gradient-to-br from-blue-500 via-blue-600 to-purple-700 text-white">
+    <!-- Animated Background Shapes -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <!-- Floating Circles -->
+      <div class="absolute w-48 h-48 bg-white opacity-10 rounded-full blur-3xl animate-float" style="top: 10%; left: 10%;"></div>
+      <div class="absolute w-72 h-72 bg-purple-300 opacity-10 rounded-full blur-3xl animate-float-delayed" style="top: 60%; right: 10%;"></div>
+      <div class="absolute w-40 h-40 bg-blue-300 opacity-20 rounded-full blur-2xl animate-float-slow" style="top: 40%; left: 60%;"></div>
+
+      <!-- Floating Shoe Icons -->
+      <div class="floating-shoe absolute text-white opacity-20" style="top: 15%; left: 15%; font-size: 2rem;">
+        <i class="fas fa-shoe-prints animate-spin-slow"></i>
+      </div>
+      <div class="floating-shoe absolute text-white opacity-15" style="top: 70%; right: 20%; font-size: 2.5rem;">
+        <i class="fas fa-shoe-prints animate-bounce-slow"></i>
+      </div>
+      <div class="floating-shoe absolute text-white opacity-25" style="top: 30%; right: 10%; font-size: 2rem;">
+        <i class="fas fa-shoe-prints animate-pulse-slow"></i>
+      </div>
+      <div class="floating-shoe absolute text-white opacity-20" style="bottom: 10%; left: 30%; font-size: 2.5rem;">
+        <i class="fas fa-shoe-prints animate-float"></i>
+      </div>
+
+      <!-- Animated Grid Lines -->
+      <div class="absolute inset-0 opacity-5">
+        <div class="h-full w-full" style="background-image: linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px); background-size: 50px 50px;"></div>
+      </div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+      <div class="text-center">
+        <div class="animate-fade-in-up">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+            Step Into
+            <span class="inline-block animate-text-shimmer bg-gradient-to-r from-yellow-300 via-yellow-200 to-yellow-300 bg-clip-text text-transparent bg-[length:200%_auto]">
+              Style
+            </span>
+          </h1>
+        </div>
+
+        <p class="text-lg md:text-xl mb-6 text-blue-100 animate-fade-in-up animation-delay-200">
+          Discover the perfect shoes for every occasion
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center items-center animate-fade-in-up animation-delay-400">
+          <a href="/products" class="group relative bg-white text-blue-600 hover:bg-blue-50 px-6 py-3 rounded-lg text-base font-semibold inline-flex items-center transform transition hover:scale-105 hover:shadow-2xl">
+            <span class="relative z-10">Shop Now</span>
+            <i class="fas fa-arrow-right ml-2 transform transition-transform group-hover:translate-x-1"></i>
+            <div class="absolute inset-0 bg-gradient-to-r from-yellow-400 to-yellow-300 opacity-0 group-hover:opacity-20 rounded-lg transition-opacity"></div>
+          </a>
+
+          <a href="/products" class="group bg-transparent border-2 border-white text-white hover:bg-white hover:text-blue-600 px-6 py-3 rounded-lg text-base font-semibold inline-flex items-center transform transition hover:scale-105">
+            <span>View Collection</span>
+            <i class="fas fa-chevron-right ml-2 transform transition-transform group-hover:translate-x-1"></i>
+          </a>
+        </div>
+
+        <!-- Animated Stats -->
+        <div class="mt-10 grid grid-cols-3 gap-6 max-w-2xl mx-auto animate-fade-in-up animation-delay-600">
+          <div class="text-center">
+            <div class="text-3xl font-bold mb-1 counter" data-target="500">0</div>
+            <div class="text-xs text-blue-200">Happy Customers</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-bold mb-1 counter" data-target="100">0</div>
+            <div class="text-xs text-blue-200">Shoe Styles</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-bold mb-1 counter" data-target="50">0</div>
+            <div class="text-xs text-blue-200">Top Brands</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave Border Bottom -->
+    <div class="absolute bottom-0 left-0 right-0">
+      <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+        <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="#F9FAFB" class="animate-wave"/>
+      </svg>
+    </div>
+  </div>
+
+  <style>
+    /* Floating Animations */
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px);
+      }
+      25% {
+        transform: translateY(-20px) translateX(10px);
+      }
+      50% {
+        transform: translateY(-40px) translateX(-10px);
+      }
+      75% {
+        transform: translateY(-20px) translateX(10px);
+      }
+    }
+
+    @keyframes float-delayed {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px) scale(1);
+      }
+      33% {
+        transform: translateY(-30px) translateX(-15px) scale(1.1);
+      }
+      66% {
+        transform: translateY(20px) translateX(15px) scale(0.9);
+      }
+    }
+
+    @keyframes float-slow {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-50px) rotate(5deg);
+      }
+    }
+
+    @keyframes spin-slow {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes bounce-slow {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-30px) scale(1.1);
+      }
+    }
+
+    @keyframes pulse-slow {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.4;
+        transform: scale(1.2);
+      }
+    }
+
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes text-shimmer {
+      0% {
+        background-position: 0% center;
+      }
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    @keyframes wave {
+      0% {
+        transform: translateX(0);
+      }
+      50% {
+        transform: translateX(-25px);
+      }
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+      animation: float-delayed 8s ease-in-out infinite;
+    }
+
+    .animate-float-slow {
+      animation: float-slow 10s ease-in-out infinite;
+    }
+
+    .animate-spin-slow {
+      animation: spin-slow 20s linear infinite;
+    }
+
+    .animate-bounce-slow {
+      animation: bounce-slow 4s ease-in-out infinite;
+    }
+
+    .animate-pulse-slow {
+      animation: pulse-slow 3s ease-in-out infinite;
+    }
+
+    .animate-fade-in-up {
+      animation: fade-in-up 1s ease-out forwards;
+      opacity: 0;
+    }
+
+    .animate-text-shimmer {
+      animation: text-shimmer 3s linear infinite;
+    }
+
+    .animate-wave {
+      animation: wave 8s ease-in-out infinite;
+    }
+
+    .animation-delay-200 {
+      animation-delay: 0.2s;
+    }
+
+    .animation-delay-400 {
+      animation-delay: 0.4s;
+    }
+
+    .animation-delay-600 {
+      animation-delay: 0.6s;
+    }
+
+    .hero-section {
+      position: relative;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #7c3aed 100%);
+      background-size: 200% 200%;
+      animation: gradient-shift 8s ease infinite;
+    }
+
+    @keyframes gradient-shift {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+  </style>
+
+  <% if (!isAuthenticated) { %>
+  <!-- Dynamic Animated Rewards Banner -->
+  <div class="rewards-banner relative overflow-hidden bg-gradient-to-r from-yellow-50 via-yellow-100 to-orange-50 border-l-4 border-yellow-500 rounded-lg shadow-lg my-6 max-w-7xl mx-auto">
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <!-- Floating Sparkles -->
+      <div class="sparkle absolute" style="top: 10%; left: 5%; font-size: 0.8rem;">✨</div>
+      <div class="sparkle animation-delay-1s" style="top: 70%; left: 15%; font-size: 1rem;">⭐</div>
+      <div class="sparkle animation-delay-2s" style="top: 30%; right: 20%; font-size: 0.9rem;">✨</div>
+      <div class="sparkle animation-delay-3s" style="bottom: 15%; right: 10%; font-size: 0.8rem;">💫</div>
+      <div class="sparkle animation-delay-1-5s" style="top: 50%; left: 30%; font-size: 0.7rem;">⭐</div>
+
+      <!-- Floating Gift Icons -->
+      <div class="floating-gift absolute text-yellow-400 opacity-30" style="top: 20%; right: 30%;">
+        <i class="fas fa-gift text-xl animate-bounce-gentle"></i>
+      </div>
+      <div class="floating-gift absolute text-orange-400 opacity-20" style="bottom: 20%; left: 20%;">
+        <i class="fas fa-gift text-2xl animate-float-gift"></i>
+      </div>
+
+      <!-- Animated Circles -->
+      <div class="absolute w-24 h-24 bg-yellow-300 opacity-10 rounded-full blur-xl animate-pulse-circle" style="top: 10%; right: 10%;"></div>
+      <div class="absolute w-20 h-20 bg-orange-300 opacity-15 rounded-full blur-lg animate-pulse-circle animation-delay-2s" style="bottom: 10%; left: 10%;"></div>
+
+      <!-- Animated Rays -->
+      <div class="absolute inset-0 opacity-5">
+        <div class="rays-container">
+          <div class="ray"></div>
+          <div class="ray"></div>
+          <div class="ray"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 p-4">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-1">
+          <!-- Animated Gift Icon -->
+          <div class="gift-icon-container relative">
+            <i class="fas fa-gift text-4xl text-yellow-600 animate-bounce-slow-gentle"></i>
+            <div class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-500 rounded-full animate-ping"></div>
+            <div class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-500 rounded-full"></div>
+          </div>
+
+          <!-- Text Content -->
+          <div class="animate-slide-in-left">
+            <h3 class="font-bold text-lg md:text-xl text-yellow-800 mb-0.5 flex items-center gap-2">
+              Join our rewards program!
+              <span class="inline-block animate-wiggle text-base">🎉</span>
+            </h3>
+            <p class="text-yellow-700 text-xs md:text-sm">
+              Sign up now and earn <span class="font-bold text-yellow-900 animate-pulse-text">10 points</span> for every dollar spent!
+            </p>
+          </div>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="animate-scale-in">
+          <a href="/auth/login?screen_hint=signup" class="group relative bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white px-6 py-2.5 rounded-lg font-bold text-base shadow-lg transform transition-all duration-300 hover:scale-110 hover:shadow-xl inline-flex items-center gap-2">
+            <span class="relative z-10">Sign Up Free</span>
+            <i class="fas fa-arrow-right text-sm transform transition-transform group-hover:translate-x-1"></i>
+
+            <!-- Button shine effect -->
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 group-hover:opacity-30 transform -skew-x-12 group-hover:translate-x-full transition-all duration-700"></div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Benefits Pills -->
+      <div class="mt-3 flex flex-wrap gap-2 animate-fade-in animation-delay-400">
+        <span class="bg-white bg-opacity-60 text-yellow-800 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-sm animate-badge-pop">
+          🎁 Free to Join
+        </span>
+        <span class="bg-white bg-opacity-60 text-yellow-800 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-sm animate-badge-pop animation-delay-200">
+          ⚡ Instant Rewards
+        </span>
+        <span class="bg-white bg-opacity-60 text-yellow-800 px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-sm animate-badge-pop animation-delay-400">
+          🏆 Exclusive Perks
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* Rewards Banner Animations */
+    @keyframes sparkle-twinkle {
+      0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(180deg);
+      }
+    }
+
+    @keyframes bounce-gentle {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes bounce-slow-gentle {
+      0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+      }
+      50% {
+        transform: translateY(-15px) rotate(5deg);
+      }
+    }
+
+    @keyframes float-gift {
+      0%, 100% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+      }
+      25% {
+        transform: translateY(-10px) translateX(5px) rotate(5deg);
+      }
+      75% {
+        transform: translateY(10px) translateX(-5px) rotate(-5deg);
+      }
+    }
+
+    @keyframes pulse-circle {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.1;
+      }
+      50% {
+        transform: scale(1.5);
+        opacity: 0.2;
+      }
+    }
+
+    @keyframes pulse-text {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+      }
+    }
+
+    @keyframes slide-in-left {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes scale-in {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes wiggle {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+      25% {
+        transform: rotate(-15deg);
+      }
+      75% {
+        transform: rotate(15deg);
+      }
+    }
+
+    @keyframes badge-pop {
+      from {
+        opacity: 0;
+        transform: scale(0.5) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .sparkle {
+      animation: sparkle-twinkle 3s ease-in-out infinite;
+      font-size: 1.5rem;
+    }
+
+    .animation-delay-1s {
+      animation-delay: 1s;
+    }
+
+    .animation-delay-1-5s {
+      animation-delay: 1.5s;
+    }
+
+    .animation-delay-2s {
+      animation-delay: 2s;
+    }
+
+    .animation-delay-3s {
+      animation-delay: 3s;
+    }
+
+    .animate-bounce-gentle {
+      animation: bounce-gentle 2s ease-in-out infinite;
+    }
+
+    .animate-bounce-slow-gentle {
+      animation: bounce-slow-gentle 3s ease-in-out infinite;
+    }
+
+    .animate-float-gift {
+      animation: float-gift 4s ease-in-out infinite;
+    }
+
+    .animate-pulse-circle {
+      animation: pulse-circle 4s ease-in-out infinite;
+    }
+
+    .animate-pulse-text {
+      animation: pulse-text 2s ease-in-out infinite;
+    }
+
+    .animate-slide-in-left {
+      animation: slide-in-left 0.6s ease-out;
+    }
+
+    .animate-scale-in {
+      animation: scale-in 0.6s ease-out;
+    }
+
+    .animate-wiggle {
+      animation: wiggle 1.5s ease-in-out infinite;
+    }
+
+    .animate-badge-pop {
+      animation: badge-pop 0.5s ease-out forwards;
+      opacity: 0;
+    }
+
+    .rewards-banner {
+      background: linear-gradient(120deg, #fef3c7 0%, #fde68a 50%, #fed7aa 100%);
+      background-size: 200% 200%;
+      animation: gradient-shift 6s ease infinite;
+    }
+
+    /* Rays Effect */
+    .rays-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 200%;
+      height: 200%;
+      transform: translate(-50%, -50%);
+    }
+
+    .ray {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(251, 191, 36, 0.3), transparent);
+      transform-origin: top center;
+      animation: rotate-rays 20s linear infinite;
+    }
+
+    .ray:nth-child(2) {
+      transform: rotate(120deg);
+    }
+
+    .ray:nth-child(3) {
+      transform: rotate(240deg);
+    }
+
+    @keyframes rotate-rays {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+  <% } %>
+
+  <!-- Featured Products -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="text-3xl font-bold text-gray-800">Featured Products</h2>
+      <a href="/products" class="text-blue-600 hover:text-blue-700 font-semibold">
+        View All <i class="fas fa-arrow-right ml-1"></i>
+      </a>
+    </div>
+
+    <% if (products && products.length > 0) { %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <% products.forEach(function(product) { %>
+          <%- include('partials/product-card', { product: product }) %>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="text-center py-12">
+        <i class="fas fa-box-open text-gray-300 text-6xl mb-4"></i>
+        <p class="text-gray-600 text-lg">No featured products available at the moment.</p>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Categories -->
+  <div class="bg-gray-100 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Shop by Category</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <a href="/products?category=Running" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow text-center">
+          <i class="fas fa-running text-blue-500 text-4xl mb-3"></i>
+          <h3 class="font-semibold text-lg">Running</h3>
+        </a>
+        <a href="/products?category=Casual" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow text-center">
+          <i class="fas fa-shoe-prints text-green-500 text-4xl mb-3"></i>
+          <h3 class="font-semibold text-lg">Casual</h3>
+        </a>
+        <a href="/products?category=Hiking" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow text-center">
+          <i class="fas fa-hiking text-orange-500 text-4xl mb-3"></i>
+          <h3 class="font-semibold text-lg">Hiking</h3>
+        </a>
+        <a href="/products?category=Formal" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow text-center">
+          <i class="fas fa-briefcase text-purple-500 text-4xl mb-3"></i>
+          <h3 class="font-semibold text-lg">Formal</h3>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-shipping-fast text-blue-600 text-2xl"></i>
+        </div>
+        <h3 class="font-semibold text-lg mb-2">Free Shipping</h3>
+        <p class="text-gray-600">On orders over $100</p>
+      </div>
+      <div class="text-center">
+        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-undo text-green-600 text-2xl"></i>
+        </div>
+        <h3 class="font-semibold text-lg mb-2">Easy Returns</h3>
+        <p class="text-gray-600">30-day return policy</p>
+      </div>
+      <div class="text-center">
+        <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-star text-purple-600 text-2xl"></i>
+        </div>
+        <h3 class="font-semibold text-lg mb-2">Rewards Program</h3>
+        <p class="text-gray-600">Earn points with every purchase</p>
+      </div>
+    </div>
+  </div>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/cart.js"></script>
+  <script>
+    // Animated Counter
+    document.addEventListener('DOMContentLoaded', function() {
+      const counters = document.querySelectorAll('.counter');
+
+      counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        const duration = 2000; // 2 seconds
+        const increment = target / (duration / 16); // 60fps
+        let current = 0;
+
+        const updateCounter = () => {
+          current += increment;
+          if (current < target) {
+            counter.textContent = Math.floor(current) + '+';
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.textContent = target + '+';
+          }
+        };
+
+        // Start animation after a short delay
+        setTimeout(() => {
+          updateCounter();
+        }, 600);
+      });
+    });
+  </script>
+</body>
+</html>

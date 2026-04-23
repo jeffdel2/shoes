@@ -1,0 +1,69 @@
+<div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+  <a href="/products/<%= product.slug %>">
+    <div class="relative">
+      <% if (product.images && product.images.length > 0) { %>
+        <img src="<%= product.images[0].url %>" alt="<%= product.name %>" class="w-full h-64 object-cover">
+      <% } else { %>
+        <div class="w-full h-64 bg-gray-200 flex items-center justify-center">
+          <i class="fas fa-shoe-prints text-gray-400 text-6xl"></i>
+        </div>
+      <% } %>
+
+      <% if (product.discount_price) { %>
+        <div class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded-lg text-sm font-bold">
+          SALE
+        </div>
+      <% } %>
+
+      <% if (!product.in_stock) { %>
+        <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+          <span class="text-white text-xl font-bold">OUT OF STOCK</span>
+        </div>
+      <% } %>
+    </div>
+  </a>
+
+  <div class="p-4">
+    <a href="/products/<%= product.slug %>">
+      <h3 class="text-lg font-semibold text-gray-800 hover:text-blue-600 mb-1">
+        <%= product.name %>
+      </h3>
+    </a>
+
+    <p class="text-sm text-gray-600 mb-2"><%= product.category %></p>
+
+    <% if (product.rating) { %>
+      <div class="flex items-center mb-2">
+        <div class="flex text-yellow-400">
+          <% for (let i = 0; i < 5; i++) { %>
+            <% if (i < Math.floor(product.rating)) { %>
+              <i class="fas fa-star"></i>
+            <% } else if (i < product.rating) { %>
+              <i class="fas fa-star-half-alt"></i>
+            <% } else { %>
+              <i class="far fa-star"></i>
+            <% } %>
+          <% } %>
+        </div>
+        <span class="ml-2 text-sm text-gray-600">(<%= product.reviews_count %>)</span>
+      </div>
+    <% } %>
+
+    <div class="flex items-center justify-between">
+      <div>
+        <% if (product.discount_price) { %>
+          <span class="text-lg font-bold text-red-600">$<%= product.discount_price.toFixed(2) %></span>
+          <span class="text-sm text-gray-500 line-through ml-2">$<%= product.price.toFixed(2) %></span>
+        <% } else { %>
+          <span class="text-lg font-bold text-gray-800">$<%= product.price.toFixed(2) %></span>
+        <% } %>
+      </div>
+
+      <% if (product.in_stock) { %>
+        <a href="/products/<%= product.slug %>" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium">
+          View
+        </a>
+      <% } %>
+    </div>
+  </div>
+</div>

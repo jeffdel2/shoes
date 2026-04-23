@@ -1,0 +1,62 @@
+<footer class="bg-gray-800 text-white mt-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-xl font-bold mb-4">
+          <i class="fas fa-shoe-prints mr-2"></i>
+          ShoeStore
+        </h3>
+        <p class="text-gray-400">
+          Your one-stop shop for quality shoes. From running to casual, we've got you covered.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-lg font-semibold mb-4">Shop</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="/products?category=Running" class="hover:text-white">Running Shoes</a></li>
+          <li><a href="/products?category=Casual" class="hover:text-white">Casual Shoes</a></li>
+          <li><a href="/products?category=Hiking" class="hover:text-white">Hiking Boots</a></li>
+          <li><a href="/products?category=Formal" class="hover:text-white">Formal Shoes</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-lg font-semibold mb-4">Customer Service</h4>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:text-white">Contact Us</a></li>
+          <li><a href="#" class="hover:text-white">Shipping Info</a></li>
+          <li><a href="#" class="hover:text-white">Returns</a></li>
+          <li><a href="#" class="hover:text-white">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-lg font-semibold mb-4">Connect</h4>
+        <div class="flex space-x-4">
+          <a href="#" class="text-gray-400 hover:text-white text-2xl">
+            <i class="fab fa-facebook"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white text-2xl">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white text-2xl">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+        <% if (!isAuthenticated) { %>
+          <div class="mt-4">
+            <p class="text-gray-400 text-sm mb-2">Sign up to earn rewards!</p>
+            <a href="/auth/login?screen_hint=signup" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm inline-block">
+              Join Now
+            </a>
+          </div>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+      <p>&copy; <%= new Date().getFullYear() %> ShoeStore. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

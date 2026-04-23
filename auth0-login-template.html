@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>Sign In - ShoeStore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {%- auth0:head -%}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #7c3aed 100%);
+      background-size: 200% 200%;
+      animation: gradient-shift 8s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated Background Elements */
+    .background-shapes {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .floating-circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      filter: blur(60px);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .circle-1 {
+      width: 300px;
+      height: 300px;
+      background: white;
+      top: 10%;
+      left: 10%;
+    }
+
+    .circle-2 {
+      width: 400px;
+      height: 400px;
+      background: #a78bfa;
+      top: 60%;
+      right: 10%;
+      animation-delay: -2s;
+    }
+
+    .circle-3 {
+      width: 200px;
+      height: 200px;
+      background: #60a5fa;
+      top: 40%;
+      left: 60%;
+      animation-delay: -4s;
+    }
+
+    /* Container */
+    .login-container {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      max-width: 440px;
+      width: 100%;
+      padding: 48px;
+      position: relative;
+      z-index: 10;
+      animation: fade-in-up 0.6s ease-out;
+    }
+
+    /* Logo */
+    .logo {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .logo-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      animation: bounce-gentle 2s ease-in-out infinite;
+    }
+
+    .logo-text {
+      font-size: 28px;
+      font-weight: bold;
+      color: #1f2937;
+    }
+
+    /* Auth0 Widget Container */
+    #auth0-container {
+      margin-top: 24px;
+    }
+
+    /* Animations */
+    @keyframes gradient-shift {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px);
+      }
+      25% {
+        transform: translateY(-20px) translateX(10px);
+      }
+      50% {
+        transform: translateY(-40px) translateX(-10px);
+      }
+      75% {
+        transform: translateY(-20px) translateX(10px);
+      }
+    }
+
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce-gentle {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 32px 24px;
+      }
+    }
+
+    /* Auth0 Widget Customization */
+    .auth0-lock.auth0-lock .auth0-lock-header-bg {
+      background: linear-gradient(to right, #3b82f6, #2563eb) !important;
+    }
+
+    .auth0-lock.auth0-lock .auth0-lock-submit {
+      background: linear-gradient(to right, #3b82f6, #2563eb) !important;
+      border-radius: 12px !important;
+    }
+
+    .auth0-lock.auth0-lock .auth0-lock-input-wrap {
+      border-radius: 12px !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="background-shapes">
+    <div class="floating-circle circle-1"></div>
+    <div class="floating-circle circle-2"></div>
+    <div class="floating-circle circle-3"></div>
+  </div>
+
+  <!-- Login Container -->
+  <div class="login-container">
+    <!-- Logo -->
+    <div class="logo">
+      <div class="logo-icon">👟</div>
+      <div class="logo-text">ShoeStore</div>
+    </div>
+
+    <!-- Auth0 Universal Login Widget -->
+    <div id="auth0-container">
+      {%- auth0:widget -%}
+    </div>
+  </div>
+
+  <script>
+    {%- auth0:scripts -%}
+  </script>
+</body>
+</html>

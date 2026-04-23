@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-gray-50">
+  <%- include('partials/navbar') %>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-3xl font-bold text-gray-800 mb-8">Checkout</h1>
+
+    <% if (!isAuthenticated) { %>
+      <!-- Enhanced Sign Up Prompt with More Friction -->
+      <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-lg shadow-xl p-8 mb-8 text-white" id="signup-prompt">
+        <div class="text-center mb-6">
+          <i class="fas fa-star text-yellow-300 text-5xl mb-4"></i>
+          <h2 class="text-3xl font-bold mb-2">Don't Miss Out on Rewards!</h2>
+          <p class="text-xl text-blue-100">Create an account and start earning points today</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div class="bg-white bg-opacity-10 rounded-lg p-4 text-center">
+            <i class="fas fa-gift text-yellow-300 text-3xl mb-2"></i>
+            <h3 class="font-bold mb-1">Earn Rewards</h3>
+            <p class="text-sm text-blue-100">10 points per $1 spent</p>
+          </div>
+          <div class="bg-white bg-opacity-10 rounded-lg p-4 text-center">
+            <i class="fas fa-shipping-fast text-yellow-300 text-3xl mb-2"></i>
+            <h3 class="font-bold mb-1">Faster Checkout</h3>
+            <p class="text-sm text-blue-100">Save your info for next time</p>
+          </div>
+          <div class="bg-white bg-opacity-10 rounded-lg p-4 text-center">
+            <i class="fas fa-history text-yellow-300 text-3xl mb-2"></i>
+            <h3 class="font-bold mb-1">Order Tracking</h3>
+            <p class="text-sm text-blue-100">View your order history</p>
+          </div>
+        </div>
+
+        <div class="bg-yellow-100 text-gray-800 rounded-lg p-4 mb-6">
+          <div class="flex items-center">
+            <i class="fas fa-exclamation-circle text-yellow-600 text-2xl mr-3"></i>
+            <p class="font-semibold">
+              This order will earn you <span class="text-green-600 font-bold"><%= potentialRewards || 0 %> points</span> — Sign up now to claim them!
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/auth/login?screen_hint=signup&returnTo=/checkout" class="bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-8 py-4 rounded-lg font-bold text-lg text-center shadow-lg transform transition hover:scale-105">
+            <i class="fas fa-user-plus mr-2"></i>Create Free Account
+          </a>
+          <a href="/auth/login?returnTo=/checkout" class="bg-white hover:bg-gray-100 text-blue-800 px-8 py-4 rounded-lg font-semibold text-lg text-center">
+            <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+          </a>
+        </div>
+
+        <button
+          type="button"
+          onclick="showGuestCheckout()"
+          class="mt-6 text-blue-100 hover:text-white text-sm underline mx-auto block"
+        >
+          Continue as guest (no rewards)
+        </button>
+      </div>
+
+      <!-- Guest Checkout Form - Initially Hidden -->
+      <div id="guest-checkout-section" class="hidden">
+        <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mb-6">
+          <div class="flex items-center">
+            <i class="fas fa-info-circle text-yellow-600 text-2xl mr-3"></i>
+            <div>
+              <h3 class="font-bold text-yellow-800">Checking out as guest</h3>
+              <p class="text-yellow-700 text-sm">You won't earn rewards points for this purchase. <a href="#" onclick="showSignupPrompt(); return false;" class="underline font-semibold">Create an account?</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% } %>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8" <% if (!isAuthenticated) { %>id="checkout-form-grid" style="display: none;"<% } %>>
+      <!-- Checkout Form -->
+      <div>
+        <form id="checkout-form" class="space-y-6">
+          <div class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Shipping Information</h2>
+
+            <% if (!isAuthenticated) { %>
+              <div class="mb-4">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="your@email.com"
+                >
+              </div>
+            <% } %>
+
+            <div class="mb-4">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+              <input
+                type="text"
+                name="name"
+                required
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="John Doe"
+              >
+            </div>
+
+            <div class="mb-4">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Street Address</label>
+              <input
+                type="text"
+                name="street"
+                required
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="123 Main St"
+              >
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-4">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">City</label>
+                <input
+                  type="text"
+                  name="city"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="New York"
+                >
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">State</label>
+                <input
+                  type="text"
+                  name="state"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="NY"
+                >
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-4">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">ZIP Code</label>
+                <input
+                  type="text"
+                  name="zip"
+                  required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="10001"
+                >
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Country</label>
+                <input
+                  type="text"
+                  name="country"
+                  required
+                  value="USA"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold text-lg"
+          >
+            Place Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Order Summary -->
+      <div>
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <h2 class="text-xl font-bold text-gray-800 mb-4">Order Summary</h2>
+
+          <div class="space-y-4 mb-6">
+            <% if (cartItems && cartItems.length > 0) { %>
+              <% cartItems.forEach(function(item) { %>
+                <div class="flex justify-between">
+                  <span class="text-gray-700">Item x <%= item.quantity %></span>
+                  <span class="font-semibold">$XX.XX</span>
+                </div>
+              <% }); %>
+            <% } %>
+          </div>
+
+          <div class="border-t pt-4 space-y-2">
+            <div class="flex justify-between">
+              <span class="text-gray-600">Subtotal</span>
+              <span class="font-semibold">$XXX.XX</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Shipping</span>
+              <span class="font-semibold">$9.99</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Tax</span>
+              <span class="font-semibold">$XX.XX</span>
+            </div>
+            <div class="border-t pt-2 flex justify-between text-lg">
+              <span class="font-bold text-gray-800">Total</span>
+              <span class="font-bold text-gray-800">$XXX.XX</span>
+            </div>
+          </div>
+
+          <% if (isAuthenticated) { %>
+            <div class="mt-6 bg-green-50 p-4 rounded-lg">
+              <div class="flex items-center">
+                <i class="fas fa-star text-green-600 text-xl mr-3"></i>
+                <div>
+                  <p class="font-semibold text-green-800">You'll earn rewards!</p>
+                  <p class="text-sm text-green-700"><%= potentialRewards || 0 %> points with this purchase</p>
+                </div>
+              </div>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/cart.js"></script>
+  <script>
+    // Toggle between signup prompt and guest checkout
+    function showGuestCheckout() {
+      document.getElementById('signup-prompt').style.display = 'none';
+      document.getElementById('guest-checkout-section').classList.remove('hidden');
+      document.getElementById('checkout-form-grid').style.display = 'grid';
+    }
+
+    function showSignupPrompt() {
+      document.getElementById('signup-prompt').style.display = 'block';
+      document.getElementById('guest-checkout-section').classList.add('hidden');
+      document.getElementById('checkout-form-grid').style.display = 'none';
+    }
+
+    // Handle form submission
+    document.getElementById('checkout-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+      const data = Object.fromEntries(formData);
+
+      try {
+        const response = await fetch('/checkout/process', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          window.location.href = '/checkout/confirmation/' + result.orderId;
+        } else {
+          alert('Checkout failed: ' + (result.error || 'Unknown error'));
+        }
+      } catch (error) {
+        console.error('Checkout error:', error);
+        alert('Checkout failed. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html>
